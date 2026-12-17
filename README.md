@@ -35,7 +35,9 @@ flowchart TD
 
 ## Prévia do acompanhamento
 
-![Resumo fictício com pendências por etapa, antiguidade, responsáveis e casos em revisão](docs/acompanhamento.png)
+Prévia gerencial com resumos por período, quatro indicadores de tempo, comparativo semanal e rankings por etapa.
+
+![Resumo gerencial fictício com indicadores de tempo, comparativo semanal e rankings por etapa](docs/acompanhamento.png)
 
 ## Resultado corporativo
 
@@ -64,3 +66,9 @@ python -m unittest discover -s tests -v
 ```
 
 Veja o [HTML de exemplo](exemplos/acompanhamento.html).
+
+A evidência visual tem uma coleção sintética própria. Para regenerar o HTML, execute o comando abaixo na raiz do repositório.
+
+```sh
+python evidencia_email.py
+```

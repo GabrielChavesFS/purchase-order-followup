@@ -46,7 +46,7 @@ def data(dia):
 from dataclasses import dataclass
 from statistics import mean
 
-ATUAL = date(2027, 12, 13)
+ATUAL = date(2026, 12, 14)
 ANTERIOR = ATUAL - timedelta(days=7)
 GRUPOS = (
     (4132, "Joana Avelar Porto", "Montagem industrial"),
@@ -70,7 +70,7 @@ class Ordem:
 def registros():
     ordens = []
     for i in range(246):
-        emissao = date(2026, 1, 5) + timedelta(days=(i * 13) % 704)
+        emissao = date(2025, 1, 5) + timedelta(days=(i * 13) % 704)
         grupo = GRUPOS[(i * 5 + i // 6) % len(GRUPOS)]
         compras = emissao + timedelta(days=2 + i % 6)
         if i % 6 in (0, 1):
@@ -145,8 +145,8 @@ def gerar():
     prev = pendencias(ordens, ANTERIOR)
     fechadas = [o for o in ordens if o.diretoria <= ATUAL]
     colunas = ("OCs analisadas","OCs não autorizadas","% não autorizado","Valor não autorizado")
-    anual = [(ano,*resumo([o for o in ordens if o.emissao.year==ano],pend)) for ano in (2026,2027)]
-    trimestre = [(2027,f"{t}º trimestre",*resumo([o for o in ordens if o.emissao.year==2027
+    anual = [(ano,*resumo([o for o in ordens if o.emissao.year==ano],pend)) for ano in (ATUAL.year - 1, ATUAL.year)]
+    trimestre = [(ATUAL.year,f"{t}º trimestre",*resumo([o for o in ordens if o.emissao.year==ATUAL.year
                  and (o.emissao.month-1)//3+1==t],pend)) for t in range(1,5)]
     tempos = (
         ("Idade média das não autorizadas",duracao((ATUAL-o.emissao).days for o in pend)),
@@ -159,7 +159,7 @@ def gerar():
         "<p>Prezados, boa tarde.</p><p>Segue o acompanhamento semanal das ordens ainda não autorizadas. "
         "Solicitamos a atuação conjunta das áreas para regularizar os registros.</p>"
         "<h2>Resumo anual</h2>"+tabela(("Ano",*colunas),anual)
-        +"<h2>Resumo trimestral de 2027</h2>"+tabela(("Ano","Trimestre",*colunas),trimestre)
+        +f"<h2>Resumo trimestral de {ATUAL.year}</h2>"+tabela(("Ano","Trimestre",*colunas),trimestre)
         +"<p class='note'>Períodos pela emissão da OC, com sua situação no corte. "
         "Não autorizadas são as pendências elegíveis à notificação. Trimestres sem registros têm zero.</p>"
         +"<h2>Indicadores de tempo</h2>"+cards(tempos)

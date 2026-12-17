@@ -27,11 +27,11 @@ flowchart TD
 
 | Ordem fictícia | Evidência | Triagem |
 | --- | --- | --- |
-| OC-A11 | Revisão aberta com atribuição em Compras | Aguarda Compras |
-| OC-A12 | Compras aprovou e a próxima ação foi atribuída à Gerência | Aguarda Gerência |
-| OC-A13 | Compras e Gerência aprovaram e há atribuição à Diretoria | Aguarda Diretoria |
-| OC-A14 | Nova revisão após aprovação anterior em Compras | Reaberta e novamente em Compras |
-| OC-A15 | Aprovação gerencial sem evidência da etapa anterior | Em revisão |
+| 58361 | Revisão aberta com atribuição em Compras | Aguarda Compras |
+| 58362 | Compras aprovou e a próxima ação foi atribuída à Gerência | Aguarda Gerência |
+| 58363 | Compras e Gerência aprovaram e há atribuição à Diretoria | Aguarda Diretoria |
+| 58364 | Nova revisão após aprovação anterior em Compras | Reaberta e novamente em Compras |
+| 58365 | Aprovação gerencial sem evidência da etapa anterior | Em revisão |
 
 ## Prévia do acompanhamento
 
@@ -67,7 +67,7 @@ python -m unittest discover -s tests -v
 
 Veja o [HTML de exemplo](exemplos/acompanhamento.html).
 
-A evidência visual tem uma coleção sintética própria. Para regenerar o HTML, execute o comando abaixo na raiz do repositório.
+Os comandos anteriores executam ou testam a amostra simplificada. A evidência visual completa usa dados sintéticos próprios. Para regenerar o HTML da imagem, execute na raiz do repositório:
 
 ```sh
 python evidencia_email.py
